@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+@import './brand/brand-tokens.v2.css';
+
+/* Brand palette only (PDF p15): the default Tailwind colours are removed on purpose. */
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-grey-dark: #404040;
+  --color-grey-medium: #808080;
+  --color-grey-light: #bfbfbf;
+  --color-grey-tint: #dfdfdf;
+  --color-white: #ffffff;
+
+  --font-sans: 'Creato Display', 'Creato Display Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Side margin of the main panel, close to the deck's 25 px unit on wide screens. */
+  --spacing-page: clamp(16px, 2.6vw, 50px);
+  /* The deck's 300 px side column (PDF layout), never narrower than the menu needs. */
+  --spacing-sidebar: max(240px, 15.625vw);
+  /* Height of the slim top bar below lg. */
+  --spacing-bar: 3.5rem;
+  /* Rail on the right edge holding the running logomark and folio (lg and up). */
+  --spacing-rail: 2.5rem;
+}
+
+/* Fluid type scale, grid unit and card ratio from brand-tokens.v2.css. */
+@theme inline {
+  --text-hero: var(--tlp-fs-hero);
+  --text-hero--line-height: 1;
+  --text-display: var(--tlp-fs-display);
+  --text-display--line-height: 1;
+  --text-h1: var(--tlp-fs-h1);
+  --text-h1--line-height: 1.2;
+  --text-lead: var(--tlp-fs-lead);
+  --text-lead--line-height: 1.2;
+  --text-h2: var(--tlp-fs-h2);
+  --text-h2--line-height: 1.2;
+  --text-caption: var(--tlp-fs-caption);
+  --text-caption--line-height: 1.2;
+  --text-small: var(--tlp-fs-small);
+  --text-small--line-height: 1.2;
+
+  --spacing-unit: var(--tlp-unit);
+  --aspect-card: var(--tlp-card-ratio);
+}
+
+@layer base {
+  html {
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-black font-sans text-white;
+  }
+
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-white text-black;
+  }
+}
+
+@layer components {
+  /* Menu and text links: a hairline grows from the left on hover and stays on the active item. */
+  .nav-link,
+  .link-underline,
+  .menu-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition:
+      background-size 0.35s ease,
+      color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active,
+  .link-underline:hover,
+  .menu-link:hover,
+  .menu-link:focus-visible,
+  .menu-link.router-link-active {
+    background-size: 100% 1px;
+  }
+
+  .menu-link {
+    @apply inline-block pb-0.5;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-3 border border-white bg-white px-6 py-3 text-base text-black transition-colors hover:bg-transparent hover:text-white disabled:cursor-wait disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-3 border border-grey-medium px-6 py-3 text-base text-white transition-colors hover:border-white hover:bg-white hover:text-black;
+  }
+
+  /* Route changes fade the page. */
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.3s ease;
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 0;
+  }
+
+  /* Small grey label above a value, like the deck's side text. */
+  .label {
+    @apply text-sm font-light text-grey-medium;
+  }
+
+  .field-label {
+    @apply text-sm text-grey-medium;
+  }
+
+  .field-input {
+    @apply w-full rounded-none border-0 border-b border-grey-dark bg-transparent px-0 py-2.5 text-lg text-white transition-colors outline-none placeholder:text-grey-dark focus:border-white;
+  }
+
+  .field-input[aria-invalid='true'] {
+    @apply border-white;
+  }
+
+  select.field-input {
+    @apply cursor-pointer appearance-none pr-8;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      calc(100% - 11px) 55%,
+      calc(100% - 6px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  select.field-input option {
+    @apply bg-black text-white;
+  }
+
+  /* Long-form text from the CMS: justified like the brand guidelines on wide screens. */
+  .prose-body {
+    @apply flex flex-col gap-5 text-lg leading-relaxed text-grey-light md:text-justify;
+    hyphens: auto;
+  }
+
+  /*
+   * Typographic index (works, designers, press): each list sets its columns
+   * through --cols-sm / --cols-md / --cols-md-fine. Thumbnails only show where
+   * there is no hover preview (small screens and touch).
+   */
+  .index-row {
+    display: grid;
+    grid-template-columns: var(--cols-sm);
+    column-gap: var(--tlp-unit);
+    align-items: center;
+  }
+
+  .index-link {
+    @apply border-b border-grey-dark py-4 transition-opacity duration-300 md:py-5;
+  }
+
+  @media (width >= 48rem) {
+    .index-row {
+      grid-template-columns: var(--cols-md);
+    }
+  }
+
+  @media (width >= 48rem) and (pointer: fine) {
+    .index-row {
+      grid-template-columns: var(--cols-md-fine, var(--cols-md));
+    }
+
+    .index-thumb {
+      display: none;
+    }
+
+    /* The rows you are not pointing at step back. */
+    .index-list:has(.index-link:hover) .index-link:not(:hover) {
+      opacity: 0.35;
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * Justified gallery: every image keeps its ratio and the images of a row share
+   * one height (each grows in proportion to its ratio). The ::after filler keeps
+   * the last row from stretching.
+   */
+  .justified {
+    --row-height: 140px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tlp-unit);
+  }
+
+  .justified::after {
+    content: '';
+    flex-grow: 999999;
+  }
+
+  .justified-item {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--row-height));
+    aspect-ratio: var(--ratio);
+    min-width: 0;
+    /* A row holding a single wide image would otherwise grow very tall; the image then crops to fit. */
+    max-height: calc(var(--row-height) * 1.75);
+  }
+
+  @media (width >= 48rem) {
+    .justified {
+      --row-height: 220px;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .justified {
+      --row-height: 300px;
+    }
+  }
+
+  /* Titles sized by v-fit-text: a transition (even the reduced-motion one below) would spoil the measurement. */
+  .fit-text,
+  .fit-text * {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
