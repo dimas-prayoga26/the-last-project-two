@@ -12,6 +12,7 @@ const props = withDefaults(
     variant?: 'card' | 'full' | 'thumb'
     sizes?: string
     eager?: boolean
+    mobileVariant?: 'portrait' | 'preview'
     fit?: 'cover' | 'contain'
   }>(),
   { alt: '', variant: 'full', sizes: '100vw', eager: false, fit: 'cover' },
@@ -60,21 +61,30 @@ onMounted(() => {
 
 <template>
   <div class="relative overflow-hidden bg-white/5">
-    <img
-      v-if="src"
-      ref="image"
-      :src="src"
-      :srcset="srcset"
-      :sizes="sizes"
-      :alt="media?.alt ?? alt"
-      :width="dimensions.width"
-      :height="dimensions.height"
-      :loading="eager ? 'eager' : 'lazy'"
-      :fetchpriority="eager ? 'high' : undefined"
-      decoding="async"
-      class="size-full transition-[opacity,transform] duration-700 ease-out"
-      :class="[fit === 'cover' ? 'object-cover' : 'object-contain', loaded ? 'opacity-100' : 'opacity-0']"
-      @load="loaded = true"
-    />
+    <picture v-if="src" class="contents">
+      <source
+        v-if="mobileVariant === 'portrait' && media?.card"
+        media="(max-width: 639px) and (max-aspect-ratio: 3/5)"
+        :srcset="media.card"
+        width="800"
+        height="1000"
+      />
+      <source v-if="mobileVariant === 'preview' && media?.thumb" media="(max-width: 480px)" :srcset="media.thumb" />
+      <img
+        ref="image"
+        :src="src"
+        :srcset="srcset"
+        :sizes="sizes"
+        :alt="media?.alt ?? alt"
+        :width="dimensions.width"
+        :height="dimensions.height"
+        :loading="eager ? 'eager' : 'lazy'"
+        :fetchpriority="eager ? 'high' : undefined"
+        decoding="async"
+        class="size-full transition-[opacity,transform] duration-700 ease-out"
+        :class="[fit === 'cover' ? 'object-cover' : 'object-contain', loaded ? 'opacity-100' : 'opacity-0']"
+        @load="loaded = true"
+      />
+    </picture>
   </div>
 </template>

@@ -28,6 +28,7 @@ const { locale } = useI18n()
         :media="project.cover"
         :alt="project.title"
         :variant="variant"
+        :mobile-variant="variant === 'full' ? 'preview' : undefined"
         :sizes="sizes"
         class="[&_img]:duration-1000 [&_img]:group-hover:scale-[1.03] [&_img]:group-hover:opacity-80"
         :class="mediaClass"

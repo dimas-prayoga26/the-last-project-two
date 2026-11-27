@@ -60,7 +60,7 @@ onBeforeUnmount(() => window.clearTimeout(timer))
           tabindex="-1"
           aria-hidden="true"
         >
-          <AppImage :media="current.cover" :alt="current.title" eager sizes="(min-width: 1024px) 80vw, 100vw" class="size-full" />
+          <AppImage :media="current.cover" :alt="current.title" mobile-variant="portrait" eager sizes="(min-width: 1024px) 80vw, 100vw" class="size-full" />
         </RouterLink>
       </TransitionGroup>
     </div>

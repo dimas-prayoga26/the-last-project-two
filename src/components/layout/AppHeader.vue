@@ -27,13 +27,16 @@ watch(
     </RouterLink>
     <button
       type="button"
-      class="nav-link py-1 text-[0.9375rem]"
+      class="-mr-2.5 flex size-11 items-center justify-center transition-opacity hover:opacity-60"
       :aria-label="t('a11y.openMenu')"
       aria-haspopup="dialog"
       :aria-expanded="mobileOpen"
       @click="mobileOpen = true"
     >
-      {{ t('nav.menu') }}
+      <span class="flex w-6 flex-col gap-[7px]" aria-hidden="true">
+        <span class="h-0.5 bg-white" />
+        <span class="h-0.5 bg-white" />
+      </span>
     </button>
   </header>
 
