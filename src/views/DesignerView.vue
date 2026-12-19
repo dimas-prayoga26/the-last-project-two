@@ -70,10 +70,10 @@ useHead({
 
   <div v-else-if="loading && !designer" class="grid grid-cols-12 gap-unit px-page pt-14 md:pt-24" aria-busy="true">
     <div class="col-span-12 flex flex-col justify-end gap-6 md:col-span-7">
-      <div class="h-24 w-3/4 animate-pulse bg-white/10" />
-      <div class="h-6 w-1/2 animate-pulse bg-white/10" />
+      <div class="h-24 w-3/4 animate-pulse bg-ink/10" />
+      <div class="h-6 w-1/2 animate-pulse bg-ink/10" />
     </div>
-    <div class="col-span-12 aspect-card animate-pulse bg-white/5 md:col-span-5" />
+    <div class="col-span-12 aspect-card animate-pulse bg-ink/5 md:col-span-5" />
   </div>
 
   <div v-else-if="designer">
@@ -82,15 +82,15 @@ useHead({
       <span aria-hidden="true">—</span>
       <RouterLink :to="{ name: 'designers', params: { locale } }" class="link-underline">{{ t('designers.title') }}</RouterLink>
       <span aria-hidden="true">/</span>
-      <span aria-current="page" class="text-grey-light">{{ designer.name }}</span>
+      <span aria-current="page" class="text-ink-soft">{{ designer.name }}</span>
     </nav>
 
     <!-- Hero: name and headline next to a large portrait -->
-    <header class="grid grid-cols-12 gap-x-unit gap-y-10 border-b border-grey-dark px-page pt-10 pb-12 md:pt-16 md:pb-16">
+    <header class="grid grid-cols-12 gap-x-unit gap-y-10 border-b border-line px-page pt-10 pb-12 md:pt-16 md:pb-16">
       <div class="col-span-12 flex flex-col justify-end gap-6 md:col-span-7 md:pb-2">
         <h1 class="text-[clamp(2.75rem,12vw,3.5rem)] leading-[0.95] font-normal text-balance md:text-display">{{ designer.name }}</h1>
-        <p v-if="designer.headline" class="max-w-[26ch] text-lead text-grey-light">{{ designer.headline }}</p>
-        <p class="text-sm text-grey-medium">{{ [designer.title, designer.location].filter(Boolean).join(' · ') }}</p>
+        <p v-if="designer.headline" class="max-w-[26ch] text-lead text-ink-soft">{{ designer.headline }}</p>
+        <p class="text-sm text-ink-muted">{{ [designer.title, designer.location].filter(Boolean).join(' · ') }}</p>
       </div>
       <div class="col-span-12 sm:col-span-9 md:col-span-5">
         <AppImage :media="designer.photo" :alt="designer.name" variant="card" eager sizes="(min-width: 768px) 38vw, 100vw" class="aspect-card" />
@@ -100,26 +100,26 @@ useHead({
     <!-- Bio and facts -->
     <section class="grid grid-cols-12 gap-x-unit gap-y-12 px-page pt-14 md:pt-20">
       <div class="col-span-12 flex flex-col gap-8 md:col-span-7">
-        <p v-if="bio[0]" class="text-h2 leading-snug text-grey-light">{{ bio[0] }}</p>
+        <p v-if="bio[0]" class="text-h2 leading-snug text-ink-soft">{{ bio[0] }}</p>
         <div v-if="bio.length > 1" class="prose-body">
           <p v-for="(paragraph, position) in bio.slice(1)" :key="position">{{ paragraph }}</p>
         </div>
       </div>
 
       <dl class="col-span-12 flex flex-col md:col-span-4 md:col-start-9">
-        <div v-if="designer.location" class="border-t border-grey-dark py-3">
+        <div v-if="designer.location" class="border-t border-line py-3">
           <dt class="label">{{ t('designers.location') }}</dt>
           <dd class="mt-1">{{ designer.location }}</dd>
         </div>
-        <div v-if="designer.email" class="border-t border-grey-dark py-3">
+        <div v-if="designer.email" class="border-t border-line py-3">
           <dt class="label">{{ t('designers.email') }}</dt>
           <dd class="mt-1 break-all"><a :href="`mailto:${designer.email}`" class="link-underline">{{ designer.email }}</a></dd>
         </div>
-        <div v-if="designer.socials.length" class="border-t border-grey-dark py-3">
+        <div v-if="designer.socials.length" class="border-t border-line py-3">
           <dt class="label">{{ t('designers.social') }}</dt>
           <dd class="mt-1"><SocialLinks :links="designer.socials" /></dd>
         </div>
-        <div v-if="designer.disciplines.length" class="border-t border-grey-dark py-3">
+        <div v-if="designer.disciplines.length" class="border-t border-line py-3">
           <dt class="label">{{ t('designers.disciplines') }}</dt>
           <dd class="mt-1 flex flex-wrap gap-x-4">
             <RouterLink
@@ -132,7 +132,7 @@ useHead({
             </RouterLink>
           </dd>
         </div>
-        <div class="grid grid-cols-2 gap-x-unit border-y border-grey-dark py-3">
+        <div class="grid grid-cols-2 gap-x-unit border-y border-line py-3">
           <div>
             <dt class="label">{{ t('designers.works') }}</dt>
             <dd class="mt-1 text-h1 leading-none tabular-nums">{{ designer.projects.length }}</dd>
@@ -156,7 +156,7 @@ useHead({
       <blockquote class="max-w-[24ch] text-[clamp(1.75rem,4.4vw,4.25rem)] leading-[1.12]">
         <p>“{{ designer.statement }}”</p>
       </blockquote>
-      <figcaption class="text-sm text-grey-medium">— {{ designer.name }}</figcaption>
+      <figcaption class="text-sm text-ink-muted">— {{ designer.name }}</figcaption>
     </figure>
 
     <!-- Gallery -->
@@ -168,7 +168,7 @@ useHead({
     <section class="flex flex-col gap-8 px-page pt-20 md:pt-32">
       <SectionHeading :title="t('designers.allWorks')">
         <div class="flex items-center gap-6">
-          <span class="text-sm text-grey-medium">{{ t('common.works', designer.projects.length) }}</span>
+          <span class="text-sm text-ink-muted">{{ t('common.works', designer.projects.length) }}</span>
           <ViewToggle v-if="designer.projects.length" v-model="worksView" />
         </div>
       </SectionHeading>
@@ -176,7 +176,7 @@ useHead({
         <ProjectGrid v-if="worksView === 'grid'" :projects="designer.projects" />
         <WorkIndex v-else :projects="designer.projects" />
       </template>
-      <p v-else class="text-grey-medium">{{ t('designers.noWorks') }}</p>
+      <p v-else class="text-ink-muted">{{ t('designers.noWorks') }}</p>
     </section>
 
     <!-- Discover more designers -->
@@ -192,14 +192,14 @@ useHead({
     </section>
 
     <!-- Collaborate -->
-    <section class="mt-20 border-t border-grey-dark px-page py-16 md:mt-32 md:py-24">
+    <section class="mt-20 border-t border-line px-page py-16 md:mt-32 md:py-24">
       <RouterLink :to="collaborateLink" class="group flex flex-col gap-8">
         <span class="label">{{ t('designers.getInTouch') }}</span>
         <span class="flex items-end justify-between gap-unit">
           <span class="max-w-[14ch] text-[clamp(2.5rem,9vw,3.5rem)] leading-none md:text-display">{{ t('designers.collaborate', { name: designer.name }) }}</span>
           <span aria-hidden="true" class="text-[clamp(2.5rem,9vw,3.5rem)] leading-none transition-transform duration-500 group-hover:translate-x-3 md:text-display">→</span>
         </span>
-        <span class="max-w-2xl text-lg text-grey-medium">{{ t('designers.collaborateText', { name: designer.name }) }}</span>
+        <span class="max-w-2xl text-lg text-ink-muted">{{ t('designers.collaborateText', { name: designer.name }) }}</span>
       </RouterLink>
     </section>
   </div>

@@ -47,7 +47,7 @@ useHead({
               <span class="text-[clamp(2rem,7vw,3.75rem)] leading-none transition-transform duration-300 md:group-hover:translate-x-2">
                 {{ platformLabel(link.platform) }}
               </span>
-              <span class="text-sm text-grey-medium">{{ socialHandle(link) }} <span aria-hidden="true">↗</span></span>
+              <span class="text-sm text-ink-muted">{{ socialHandle(link) }} <span aria-hidden="true">↗</span></span>
             </a>
           </li>
         </ul>
@@ -56,7 +56,7 @@ useHead({
       <section v-if="designersWithSocials.length" class="flex flex-col gap-10">
         <SectionHeading :title="t('follow.designers')" />
         <ul class="grid grid-cols-1 gap-x-unit gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          <li v-for="designer in designersWithSocials" :key="designer.id" class="flex flex-col gap-2 border-t border-grey-dark pt-4">
+          <li v-for="designer in designersWithSocials" :key="designer.id" class="flex flex-col gap-2 border-t border-line pt-4">
             <RouterLink :to="{ name: 'designer', params: { locale, slug: designer.slug } }" class="link-underline self-start text-lg">
               {{ designer.name }}
             </RouterLink>

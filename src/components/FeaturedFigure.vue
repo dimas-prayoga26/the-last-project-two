@@ -61,7 +61,7 @@ onBeforeUnmount(() => window.clearTimeout(timer))
     @focusin="hold(true)"
     @focusout="hold(false)"
   >
-    <div class="relative aspect-[4/5] overflow-hidden bg-white/5 sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[68svh]">
+    <div class="relative aspect-[4/5] overflow-hidden bg-ink/5 sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[68svh]">
       <TransitionGroup
         enter-active-class="transition-opacity duration-1000 ease-out"
         leave-active-class="transition-opacity duration-1000 ease-out"
@@ -89,13 +89,13 @@ onBeforeUnmount(() => window.clearTimeout(timer))
         leave-to-class="opacity-0"
       >
         <p :key="current.id" class="flex min-w-0 flex-wrap items-baseline gap-x-3">
-          <span class="text-grey-medium">{{ t('home.figure', { number: String(active + 1).padStart(2, '0') }) }}</span>
+          <span class="text-ink-muted">{{ t('home.figure', { number: String(active + 1).padStart(2, '0') }) }}</span>
           <RouterLink :to="{ name: 'project', params: { locale, slug: current.slug } }" class="link-underline">{{ current.title }}</RouterLink>
-          <span v-if="current.location" class="text-grey-medium">{{ current.location }}</span>
+          <span v-if="current.location" class="text-ink-muted">{{ current.location }}</span>
         </p>
       </Transition>
       <div v-if="projects.length > 1" class="flex items-center gap-5">
-        <p class="text-grey-medium tabular-nums" aria-live="polite">
+        <p class="text-ink-muted tabular-nums" aria-live="polite">
           {{ String(active + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
         </p>
         <button type="button" class="link-underline" :aria-label="t('a11y.previous')" @click="show(active - 1)">←</button>

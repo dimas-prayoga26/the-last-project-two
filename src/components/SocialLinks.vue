@@ -17,7 +17,7 @@ withDefaults(
     <li v-for="link in links" :key="link.url">
       <a :href="link.url" target="_blank" rel="noopener noreferrer" class="link-underline">
         {{ platformLabel(link.platform) }}
-        <span v-if="display === 'handle'" class="ml-1 text-grey-dark">{{ socialHandle(link) }}</span>
+        <span v-if="display === 'handle'" class="ml-1 text-ink-muted">{{ socialHandle(link) }}</span>
         <span aria-hidden="true" class="ml-1">↗</span>
       </a>
     </li>

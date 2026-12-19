@@ -89,9 +89,9 @@ useHead({
   <ErrorState v-else-if="error" @retry="reload" />
 
   <div v-else-if="loading && !project" class="flex flex-col gap-6 px-page pt-6" aria-busy="true">
-    <div class="h-4 w-48 animate-pulse bg-white/10" />
-    <div class="aspect-[16/9] max-h-[72svh] animate-pulse bg-white/5" />
-    <div class="h-24 w-3/4 animate-pulse bg-white/10" />
+    <div class="h-4 w-48 animate-pulse bg-ink/10" />
+    <div class="aspect-[16/9] max-h-[72svh] animate-pulse bg-ink/5" />
+    <div class="h-24 w-3/4 animate-pulse bg-ink/10" />
   </div>
 
   <article v-else-if="project" class="pb-24 md:pb-32">
@@ -119,27 +119,27 @@ useHead({
           :style="{ aspectRatio: aspectRatioOf(project.cover, '16 / 9') }"
         />
       </button>
-      <figcaption class="flex gap-3 text-sm text-grey-medium">
-        <span class="shrink-0">{{ figureNumber(0) }}</span><span class="max-w-3xl text-grey-light">{{ captionOf(project.cover) ?? [project.title, project.location].filter(Boolean).join(', ') }}</span>
+      <figcaption class="flex gap-3 text-sm text-ink-muted">
+        <span class="shrink-0">{{ figureNumber(0) }}</span><span class="max-w-3xl text-ink-soft">{{ captionOf(project.cover) ?? [project.title, project.location].filter(Boolean).join(', ') }}</span>
       </figcaption>
     </figure>
 
     <!-- The title sits below the cover image. -->
     <div class="flex flex-col gap-8 px-page pt-12 md:gap-10 md:pt-16">
       <h1 class="text-[clamp(2.5rem,11vw,3.5rem)] leading-none font-normal text-balance break-words hyphens-auto md:text-display">{{ project.title }}</h1>
-      <p v-if="project.summary" class="max-w-4xl text-lead text-grey-medium">{{ project.summary }}</p>
+      <p v-if="project.summary" class="max-w-4xl text-lead text-ink-muted">{{ project.summary }}</p>
     </div>
 
     <!-- Facts and text -->
     <section class="grid grid-cols-12 gap-x-unit gap-y-12 px-page pt-16 md:pt-24">
       <dl class="col-span-12 flex flex-col md:col-span-4 xl:col-span-3">
-        <div v-if="project.designers.length" class="border-t border-grey-dark py-3">
+        <div v-if="project.designers.length" class="border-t border-line py-3">
           <dt class="label">{{ t('project.designers') }}</dt>
           <dd v-for="designer in project.designers" :key="designer.id" class="mt-1">
             <RouterLink :to="{ name: 'designer', params: { locale, slug: designer.slug } }" class="link-underline">{{ designer.name }}</RouterLink>
           </dd>
         </div>
-        <div v-for="fact in facts" :key="fact.label" class="border-t border-grey-dark py-3">
+        <div v-for="fact in facts" :key="fact.label" class="border-t border-line py-3">
           <dt class="label">{{ fact.label }}</dt>
           <dd class="mt-1">{{ fact.value }}</dd>
         </div>
@@ -167,29 +167,29 @@ useHead({
             :style="{ aspectRatio: aspectRatioOf(figure.media) }"
           />
         </button>
-        <figcaption class="flex gap-3 text-sm text-grey-medium">
-          <span class="shrink-0">{{ figureNumber(figure.index) }}</span><span v-if="captionOf(figure.media)" class="max-w-3xl text-grey-light">{{ captionOf(figure.media) }}</span>
+        <figcaption class="flex gap-3 text-sm text-ink-muted">
+          <span class="shrink-0">{{ figureNumber(figure.index) }}</span><span v-if="captionOf(figure.media)" class="max-w-3xl text-ink-soft">{{ captionOf(figure.media) }}</span>
         </figcaption>
       </figure>
     </section>
 
     <!-- Previous / next -->
-    <nav v-if="data?.previous || data?.next" :aria-label="t('works.eyebrow')" class="mt-20 grid grid-cols-1 border-y border-grey-dark md:mt-32 md:grid-cols-2">
+    <nav v-if="data?.previous || data?.next" :aria-label="t('works.eyebrow')" class="mt-20 grid grid-cols-1 border-y border-line md:mt-32 md:grid-cols-2">
       <RouterLink
         v-if="data?.previous"
         :to="{ name: 'project', params: { locale, slug: data.previous.slug } }"
-        class="group flex flex-col gap-3 px-page py-8 transition-colors hover:bg-white hover:text-black md:py-12"
+        class="group flex flex-col gap-3 px-page py-8 transition-colors hover:bg-ink hover:text-ground md:py-12"
       >
-        <span class="text-sm text-grey-medium group-hover:text-grey-dark">← {{ t('project.previous') }}</span>
+        <span class="text-sm text-ink-muted group-hover:text-line">← {{ t('project.previous') }}</span>
         <span class="text-h1 leading-tight">{{ data.previous.title }}</span>
       </RouterLink>
       <span v-else class="hidden md:block" />
       <RouterLink
         v-if="data?.next"
         :to="{ name: 'project', params: { locale, slug: data.next.slug } }"
-        class="group flex flex-col gap-3 border-grey-dark px-page py-8 text-right transition-colors hover:bg-white hover:text-black max-md:border-t md:border-l md:py-12"
+        class="group flex flex-col gap-3 border-line px-page py-8 text-right transition-colors hover:bg-ink hover:text-ground max-md:border-t md:border-l md:py-12"
       >
-        <span class="text-sm text-grey-medium group-hover:text-grey-dark">{{ t('project.next') }} →</span>
+        <span class="text-sm text-ink-muted group-hover:text-line">{{ t('project.next') }} →</span>
         <span class="text-h1 leading-tight">{{ data.next.title }}</span>
       </RouterLink>
     </nav>

@@ -12,6 +12,13 @@
   --color-grey-tint: #dfdfdf;
   --color-white: #ffffff;
 
+  /* Roles built from the palette. These are the dark theme; the light one is in the base layer. */
+  --color-ground: var(--color-black);
+  --color-ink: var(--color-white);
+  --color-ink-soft: var(--color-grey-light);
+  --color-ink-muted: var(--color-grey-medium);
+  --color-line: var(--color-grey-dark);
+
   --font-sans: 'Creato Display', 'Creato Display Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Side margin of the page content. */
@@ -49,8 +56,18 @@
     color-scheme: dark;
   }
 
+  html[data-theme='light'] {
+    color-scheme: light;
+    --color-ground: var(--color-white);
+    --color-ink: var(--color-black);
+    --color-ink-soft: var(--color-grey-dark);
+    /* Black at 60 %: the brand's 50 % grey is too faint for small text on white (3.95:1, this is 5.74:1). */
+    --color-ink-muted: #666666;
+    --color-line: var(--color-grey-light);
+  }
+
   body {
-    @apply bg-black font-sans text-white;
+    @apply bg-ground font-sans text-ink;
   }
 
   :focus-visible {
@@ -59,7 +76,7 @@
   }
 
   ::selection {
-    @apply bg-white text-black;
+    @apply bg-ink text-ground;
   }
 }
 
@@ -91,24 +108,30 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-3 border border-white bg-white px-6 py-3 text-base text-black transition-colors hover:bg-transparent hover:text-white disabled:cursor-wait disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-3 border border-ink bg-ink px-6 py-3 text-base text-ground transition-colors hover:bg-transparent hover:text-ink disabled:cursor-wait disabled:opacity-60;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-3 border border-grey-medium px-6 py-3 text-base text-white transition-colors hover:border-white hover:bg-white hover:text-black;
+    @apply inline-flex items-center justify-center gap-3 border border-ink-muted px-6 py-3 text-base text-ink transition-colors hover:border-ink hover:bg-ink hover:text-ground;
   }
 
   /* Category links in the full-screen menu. */
   .chip {
-    @apply inline-flex h-10 items-center gap-2 border border-grey-dark px-4 text-sm whitespace-nowrap transition-colors hover:border-white;
+    @apply inline-flex h-10 items-center gap-2 border border-line px-4 text-sm whitespace-nowrap transition-colors hover:border-ink;
   }
 
   .chip[aria-current='page'] {
-    @apply border-white bg-white text-black;
+    @apply border-ink bg-ink text-ground;
   }
 
   .icon-button {
-    @apply inline-flex size-11 items-center justify-center border border-grey-medium text-lg transition-colors hover:border-white hover:bg-white hover:text-black;
+    @apply inline-flex size-11 items-center justify-center border border-ink-muted text-lg transition-colors hover:border-ink hover:bg-ink hover:text-ground;
+  }
+
+  /* Logo in the colour of the theme; size it with a 3:1 box. */
+  .brand-logo {
+    @apply block bg-ink;
+    mask: url('./brand/tlp-logo-primary-knockout.svg') center / contain no-repeat;
   }
 
   .no-scrollbar {
@@ -137,19 +160,19 @@
 
   /* Small grey label above a value, like the deck's side text. */
   .label {
-    @apply text-sm font-light text-grey-medium;
+    @apply text-sm font-light text-ink-muted;
   }
 
   .field-label {
-    @apply text-sm text-grey-medium;
+    @apply text-sm text-ink-muted;
   }
 
   .field-input {
-    @apply w-full rounded-none border-0 border-b border-grey-dark bg-transparent px-0 py-2.5 text-lg text-white transition-colors outline-none placeholder:text-grey-dark focus:border-white;
+    @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-2.5 text-lg text-ink transition-colors outline-none placeholder:text-line focus:border-ink;
   }
 
   .field-input[aria-invalid='true'] {
-    @apply border-white;
+    @apply border-ink;
   }
 
   select.field-input {
@@ -164,12 +187,12 @@
   }
 
   select.field-input option {
-    @apply bg-black text-white;
+    @apply bg-ground text-ink;
   }
 
   /* Long-form text from the CMS: justified like the brand guidelines on wide screens. */
   .prose-body {
-    @apply flex flex-col gap-5 text-lg leading-relaxed text-grey-light md:text-justify;
+    @apply flex flex-col gap-5 text-lg leading-relaxed text-ink-soft md:text-justify;
     hyphens: auto;
   }
 
@@ -186,7 +209,7 @@
   }
 
   .index-link {
-    @apply border-b border-grey-dark py-4 transition-opacity duration-300 md:py-5;
+    @apply border-b border-line py-4 transition-opacity duration-300 md:py-5;
   }
 
   @media (width >= 48rem) {

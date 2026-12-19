@@ -26,8 +26,8 @@ withDefaults(
     />
     <template v-if="loading">
       <div v-for="index in placeholders" :key="`placeholder-${index}`" class="flex flex-col gap-3" aria-hidden="true">
-        <div class="aspect-card animate-pulse bg-white/10" />
-        <div class="h-4 w-2/3 animate-pulse bg-white/10" />
+        <div class="aspect-card animate-pulse bg-ink/10" />
+        <div class="h-4 w-2/3 animate-pulse bg-ink/10" />
       </div>
     </template>
   </div>

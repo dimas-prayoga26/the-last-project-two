@@ -34,7 +34,7 @@ useHead({
     <ErrorState v-if="error" @retry="reload" />
     <div v-else class="flex flex-col gap-8 px-page pt-6 md:gap-10 md:pt-8">
       <div class="flex items-center justify-between gap-unit">
-        <p class="text-sm text-grey-medium" aria-live="polite">{{ data ? t('common.designers', data.data.length) : '' }}</p>
+        <p class="text-sm text-ink-muted" aria-live="polite">{{ data ? t('common.designers', data.data.length) : '' }}</p>
         <ViewToggle v-model="viewMode" />
       </div>
 
@@ -43,8 +43,8 @@ useHead({
         <DesignerCard v-for="designer in data?.data ?? []" :key="designer.id" v-reveal :designer="designer" />
         <template v-if="loading && !data">
           <div v-for="index in 8" :key="index" class="flex flex-col gap-3" aria-hidden="true">
-            <div class="aspect-card animate-pulse bg-white/5" />
-            <div class="h-4 w-2/3 animate-pulse bg-white/10" />
+            <div class="aspect-card animate-pulse bg-ink/5" />
+            <div class="h-4 w-2/3 animate-pulse bg-ink/10" />
           </div>
         </template>
       </div>
@@ -54,7 +54,7 @@ useHead({
         v-else
         class="[--cols-md-fine:3rem_minmax(0,3fr)_minmax(0,1.2fr)_minmax(0,1.1fr)_4rem] [--cols-md:3rem_4rem_minmax(0,3fr)_minmax(0,1.2fr)_minmax(0,1.1fr)_4rem] [--cols-sm:1.75rem_3.25rem_minmax(0,1fr)_auto]"
       >
-        <div aria-hidden="true" class="index-row hidden border-b border-grey-dark pb-3 text-sm font-light text-grey-medium md:grid">
+        <div aria-hidden="true" class="index-row hidden border-b border-line pb-3 text-sm font-light text-ink-muted md:grid">
           <span>{{ t('index.number') }}</span>
           <span class="index-thumb" />
           <span>{{ t('index.name') }}</span>
@@ -72,15 +72,15 @@ useHead({
               @focus="active = designer"
               @blur="active = null"
             >
-              <span class="self-start pt-1 text-sm font-light text-grey-medium tabular-nums md:self-center md:pt-0">{{ String(position + 1).padStart(2, '0') }}</span>
+              <span class="self-start pt-1 text-sm font-light text-ink-muted tabular-nums md:self-center md:pt-0">{{ String(position + 1).padStart(2, '0') }}</span>
               <AppImage :media="designer.photo" variant="card" sizes="64px" class="index-thumb aspect-card" />
               <span class="flex min-w-0 flex-col gap-1">
                 <span class="text-2xl leading-tight transition-transform duration-300 md:text-h1 md:group-hover:translate-x-2">{{ designer.name }}</span>
-                <span class="text-sm text-grey-medium md:hidden">{{ [designer.title, designer.location].filter(Boolean).join(' — ') }}</span>
+                <span class="text-sm text-ink-muted md:hidden">{{ [designer.title, designer.location].filter(Boolean).join(' — ') }}</span>
               </span>
-              <span class="hidden text-sm text-grey-light md:block">{{ designer.title }}</span>
-              <span class="hidden text-sm text-grey-light md:block">{{ designer.location }}</span>
-              <span class="self-start pt-1 text-right text-sm text-grey-medium tabular-nums md:self-center md:pt-0">{{ designer.projects_count ?? '' }}</span>
+              <span class="hidden text-sm text-ink-soft md:block">{{ designer.title }}</span>
+              <span class="hidden text-sm text-ink-soft md:block">{{ designer.location }}</span>
+              <span class="self-start pt-1 text-right text-sm text-ink-muted tabular-nums md:self-center md:pt-0">{{ designer.projects_count ?? '' }}</span>
             </RouterLink>
           </li>
         </ol>

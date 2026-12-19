@@ -108,11 +108,11 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-label="t('a11y.mainNavigation')"
         data-lenis-prevent
-        class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-black text-white"
+        class="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ground text-ink"
       >
         <div class="flex h-18 shrink-0 items-center justify-between px-page">
           <RouterLink :to="{ name: 'home', params: { locale } }" :aria-label="t('a11y.home')" @click="isOpen = false">
-            <img src="/brand/tlp-logo-primary-white.svg" alt="" width="120" height="40" class="h-10 w-30" />
+            <span class="brand-logo h-10 w-30" />
           </RouterLink>
           <button
             ref="closeButton"
@@ -123,26 +123,26 @@ onBeforeUnmount(() => {
           >
             <span class="hidden lg:inline">{{ t('a11y.close') }}</span>
             <span class="relative size-5" aria-hidden="true">
-              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rotate-45 bg-white transition-transform group-hover:rotate-135" />
-              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 -rotate-45 bg-white transition-transform group-hover:rotate-45" />
+              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 rotate-45 bg-ink transition-transform group-hover:rotate-135" />
+              <span class="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 -rotate-45 bg-ink transition-transform group-hover:rotate-45" />
             </span>
           </button>
         </div>
 
         <div class="grid flex-1 grid-cols-1 gap-unit px-page pt-4 pb-8 lg:grid-cols-2">
           <nav :aria-label="t('a11y.mainNavigation')">
-            <ol class="flex flex-col border-t border-white">
-              <li v-for="item in menu" :key="item.key" class="border-b border-grey-dark">
+            <ol class="flex flex-col border-t border-ink">
+              <li v-for="item in menu" :key="item.key" class="border-b border-line">
                 <div class="flex items-center justify-between gap-4" @mouseenter="hoveredKey = item.key">
                   <RouterLink
                     :to="item.to"
-                    class="flex min-w-0 items-baseline gap-4 py-2.5 text-[clamp(2rem,4.6vw,3.5rem)] leading-tight transition-colors hover:text-grey-medium"
-                    :class="{ 'text-grey-medium': item.active }"
+                    class="flex min-w-0 items-baseline gap-4 py-2.5 text-[clamp(2rem,4.6vw,3.5rem)] leading-tight transition-colors hover:text-ink-muted"
+                    :class="{ 'text-ink-muted': item.active }"
                     :aria-current="item.active ? 'page' : undefined"
                     @focus="hoveredKey = item.key"
                     @click="isOpen = false"
                   >
-                    <span class="w-7 shrink-0 text-sm text-grey-medium tabular-nums">{{ item.number }}</span>
+                    <span class="w-7 shrink-0 text-sm text-ink-muted tabular-nums">{{ item.number }}</span>
                     <span class="truncate">{{ item.label }}</span>
                   </RouterLink>
                   <button
@@ -176,8 +176,8 @@ onBeforeUnmount(() => {
           </nav>
 
           <!-- Preview of the hovered item inside a brand shape that changes with it. -->
-          <div class="sticky top-0 hidden h-[calc(100svh-6.5rem)] flex-col bg-white/10 p-unit lg:flex" aria-hidden="true">
-            <div class="flex items-baseline justify-between text-sm text-grey-light">
+          <div class="sticky top-0 hidden h-[calc(100svh-6.5rem)] flex-col bg-ink/10 p-unit lg:flex" aria-hidden="true">
+            <div class="flex items-baseline justify-between text-sm text-ink-soft">
               <span class="tabular-nums">{{ String((preview?.position ?? 0) + 1).padStart(2, '0') }}</span>
               <span>{{ preview?.label }}</span>
             </div>
@@ -196,7 +196,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <div class="flex flex-col gap-4 border-t border-grey-dark px-page py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-4 border-t border-line px-page py-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <SocialLinks v-if="site.studio?.socials.length" :links="site.studio.socials" class="flex-row! flex-wrap gap-x-6" />
           <div class="flex items-center gap-6">
             <a v-if="site.studio?.contact.email" :href="`mailto:${site.studio.contact.email}`" class="link-underline">{{ site.studio.contact.email }}</a>

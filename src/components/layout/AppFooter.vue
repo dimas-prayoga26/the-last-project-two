@@ -14,12 +14,12 @@ const year = new Date().getFullYear()
 
 <template>
   <!-- Colophon: the last page of the monograph. -->
-  <footer class="border-t border-grey-dark px-page pt-16 pb-8 md:pt-24">
+  <footer class="border-t border-line px-page pt-16 pb-8 md:pt-24">
     <div class="grid grid-cols-2 gap-x-unit gap-y-12 md:grid-cols-12">
       <div class="col-span-2 flex flex-col gap-6 md:col-span-5">
         <p class="max-w-md text-h2 leading-tight">
           <span class="font-bold">{{ t('home.leadIn') }}</span>
-          {{ ' ' }}<span v-if="site.studio?.intro" class="text-grey-medium">{{ site.studio.intro }}</span>
+          {{ ' ' }}<span v-if="site.studio?.intro" class="text-ink-muted">{{ site.studio.intro }}</span>
         </p>
         <div class="flex flex-col gap-1 text-sm">
           <a v-if="site.studio?.contact.email" :href="`mailto:${site.studio.contact.email}`" class="link-underline self-start">
@@ -62,11 +62,11 @@ const year = new Date().getFullYear()
       </div>
     </div>
 
-    <div class="mt-20 flex flex-col gap-4 border-t border-grey-dark pt-6 text-xs text-grey-medium sm:flex-row sm:items-center sm:justify-between md:mt-32">
+    <div class="mt-20 flex flex-col gap-4 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between md:mt-32">
       <p>© {{ year }} The Latest Project. {{ t('footer.rights') }}</p>
       <div class="flex items-center gap-8">
         <LanguageSwitcher />
-        <button type="button" class="link-underline text-white" @click="scrollToTop">{{ t('a11y.backToTop') }} <span aria-hidden="true">↑</span></button>
+        <button type="button" class="link-underline text-ink" @click="scrollToTop">{{ t('a11y.backToTop') }} <span aria-hidden="true">↑</span></button>
       </div>
     </div>
   </footer>

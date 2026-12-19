@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import MenuOverlay from '@/components/layout/MenuOverlay.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -34,23 +35,17 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-40 border-b bg-black/95 backdrop-blur-sm transition-[height,border-color] duration-300"
-    :class="compact ? 'h-bar border-grey-dark' : 'h-18 border-transparent'"
+    class="fixed inset-x-0 top-0 z-40 border-b bg-ground/95 backdrop-blur-sm transition-[height,border-color] duration-300"
+    :class="compact ? 'h-bar border-line' : 'h-18 border-transparent'"
   >
     <div class="flex h-full items-center justify-between gap-unit px-page">
       <RouterLink :to="{ name: 'home', params: { locale } }" :aria-label="t('a11y.home')">
-        <img
-          src="/brand/tlp-logo-primary-white.svg"
-          alt=""
-          width="120"
-          height="40"
-          class="transition-[width,height] duration-300"
-          :class="compact ? 'h-8 w-24' : 'h-10 w-30'"
-        />
+        <span class="brand-logo transition-[width,height] duration-300" :class="compact ? 'h-8 w-24' : 'h-10 w-30'" />
       </RouterLink>
 
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-2 sm:gap-4">
         <LanguageSwitcher class="hidden sm:flex" />
+        <ThemeToggle />
         <button
           ref="menuButton"
           type="button"
@@ -64,10 +59,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <span class="hidden lg:inline">{{ t('nav.menu') }}</span>
           <!-- Four modules of the brand grid; two of them shrink on hover. -->
           <span class="grid size-5 grid-cols-2 gap-[3px]" aria-hidden="true">
-            <span class="bg-white transition-transform duration-300" />
-            <span class="bg-white transition-transform duration-300 group-hover:scale-50" />
-            <span class="bg-white transition-transform duration-300 group-hover:scale-50" />
-            <span class="bg-white transition-transform duration-300" />
+            <span class="bg-ink transition-transform duration-300" />
+            <span class="bg-ink transition-transform duration-300 group-hover:scale-50" />
+            <span class="bg-ink transition-transform duration-300 group-hover:scale-50" />
+            <span class="bg-ink transition-transform duration-300" />
           </span>
         </button>
       </div>

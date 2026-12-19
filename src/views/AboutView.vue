@@ -42,13 +42,13 @@ useHead({
     <section class="px-page pt-12 md:pt-20">
       <p class="max-w-[38ch] text-lead">
         <span class="font-bold">{{ studio?.about.heading ?? t('home.leadIn') }}</span>
-        {{ ' ' }}<span v-if="body[0]" class="text-grey-medium">{{ body[0] }}</span>
+        {{ ' ' }}<span v-if="body[0]" class="text-ink-muted">{{ body[0] }}</span>
       </p>
     </section>
 
     <figure v-if="studio?.about.image" class="flex flex-col gap-3 px-page pt-16 md:pt-24">
       <AppImage :media="studio.about.image" alt="The Latest Project" eager sizes="(min-width: 1024px) 92vw, 100vw" class="aspect-[4/5] sm:aspect-[16/9]" />
-      <figcaption class="text-sm text-grey-medium">{{ t('home.figure', { number: '01' }) }} — The Latest Project</figcaption>
+      <figcaption class="text-sm text-ink-muted">{{ t('home.figure', { number: '01' }) }} — The Latest Project</figcaption>
     </figure>
 
     <section v-if="body.length > 1" class="grid grid-cols-12 gap-x-unit px-page pt-16 md:pt-24">
@@ -60,7 +60,7 @@ useHead({
     <section class="flex flex-col gap-10 px-page pt-20 md:pt-32">
       <SectionHeading :title="t('about.inNumbers')" />
       <dl class="grid grid-cols-1 sm:grid-cols-3">
-        <div v-for="fact in facts" :key="fact.label" class="flex flex-col gap-3 border-b border-grey-dark py-6 sm:border-r sm:border-b-0 sm:px-unit sm:first:pl-0 sm:last:border-r-0">
+        <div v-for="fact in facts" :key="fact.label" class="flex flex-col gap-3 border-b border-line py-6 sm:border-r sm:border-b-0 sm:px-unit sm:first:pl-0 sm:last:border-r-0">
           <dt class="label">{{ fact.label }}</dt>
           <dd class="text-[clamp(4rem,12vw,11.25rem)] leading-none tabular-nums">{{ fact.value ?? '–' }}</dd>
         </div>

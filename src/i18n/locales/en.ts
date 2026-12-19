@@ -17,6 +17,8 @@ export default {
     showCategories: 'Show the {name} categories',
     viewMode: 'View as',
     backToTop: 'Back to top',
+    lightMode: 'Switch to light mode',
+    darkMode: 'Switch to dark mode',
   },
   nav: {
     index: 'Index',

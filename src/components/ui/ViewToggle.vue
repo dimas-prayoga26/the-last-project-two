@@ -17,7 +17,7 @@ const { t } = useI18n()
       :key="option"
       type="button"
       class="px-2 py-1 transition-colors"
-      :class="mode === option ? 'text-white' : 'text-grey-medium hover:text-white'"
+      :class="mode === option ? 'text-ink' : 'text-ink-muted hover:text-ink'"
       :aria-pressed="mode === option"
       @click="mode = option"
     >

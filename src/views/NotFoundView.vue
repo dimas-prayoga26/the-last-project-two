@@ -15,7 +15,7 @@ useHead({
     <h1 class="text-[clamp(5rem,30vw,16rem)] leading-none font-normal">404</h1>
     <div class="flex flex-col gap-3">
       <p class="text-h2 font-medium">{{ t('notFound.title') }}.</p>
-      <p class="text-grey-medium">{{ t('notFound.text') }}</p>
+      <p class="text-ink-muted">{{ t('notFound.text') }}</p>
     </div>
     <RouterLink :to="{ name: 'home', params: { locale } }" class="btn-outline self-start">← {{ t('notFound.backHome') }}</RouterLink>
   </section>

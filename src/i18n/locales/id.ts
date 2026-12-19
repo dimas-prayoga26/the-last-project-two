@@ -19,6 +19,8 @@ export default {
     showCategories: 'Tampilkan kategori {name}',
     viewMode: 'Tampilkan sebagai',
     backToTop: 'Kembali ke atas',
+    lightMode: 'Ganti ke mode terang',
+    darkMode: 'Ganti ke mode gelap',
   },
   nav: {
     index: 'Indeks',

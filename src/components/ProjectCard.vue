@@ -33,12 +33,12 @@ const { locale } = useI18n()
         class="[&_img]:duration-1000 [&_img]:group-hover:scale-[1.03] [&_img]:group-hover:opacity-80"
         :class="mediaClass"
       />
-      <div class="flex items-baseline gap-3 border-b border-grey-dark py-3">
-        <span v-if="number" class="text-xs font-light text-grey-medium tabular-nums">{{ number }}</span>
+      <div class="flex items-baseline gap-3 border-b border-line py-3">
+        <span v-if="number" class="text-xs font-light text-ink-muted tabular-nums">{{ number }}</span>
         <h3 class="min-w-0 flex-1 text-base leading-snug">{{ project.title }}</h3>
-        <span class="text-xs text-grey-medium tabular-nums">{{ project.year }}</span>
+        <span class="text-xs text-ink-muted tabular-nums">{{ project.year }}</span>
       </div>
-      <p v-if="project.designers.length" class="pt-2 text-sm text-grey-medium">
+      <p v-if="project.designers.length" class="pt-2 text-sm text-ink-muted">
         {{ project.designers.map((designer) => designer.name).join(', ') }}
       </p>
     </RouterLink>

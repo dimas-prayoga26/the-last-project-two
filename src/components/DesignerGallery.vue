@@ -101,11 +101,11 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
 <template>
   <section class="flex flex-col gap-8">
     <SectionHeading :title="t('designers.gallery')">
-      <span class="text-sm text-grey-medium" aria-live="polite">{{ loading && !images.length ? '' : t('designers.imageCount', shownTotal) }}</span>
+      <span class="text-sm text-ink-muted" aria-live="polite">{{ loading && !images.length ? '' : t('designers.imageCount', shownTotal) }}</span>
     </SectionHeading>
 
     <div class="flex flex-wrap items-end justify-between gap-x-unit gap-y-5">
-      <p class="max-w-xl text-grey-medium">{{ t('designers.galleryIntro', { name: designer.name }) }}</p>
+      <p class="max-w-xl text-ink-muted">{{ t('designers.galleryIntro', { name: designer.name }) }}</p>
 
       <div role="group" :aria-label="t('designers.galleryFilters')" class="flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
         <div v-if="designer.disciplines.length > 1" class="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
             :key="option ?? 'all'"
             type="button"
             class="border px-3 py-1.5 transition-colors"
-            :class="discipline === option ? 'border-white bg-white text-black' : 'border-grey-dark text-grey-light hover:border-white hover:text-white'"
+            :class="discipline === option ? 'border-ink bg-ink text-ground' : 'border-line text-ink-soft hover:border-ink hover:text-ink'"
             :aria-pressed="discipline === option"
             @click="chooseDiscipline(option)"
           >
@@ -123,7 +123,7 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
         </div>
 
         <label v-if="workOptions.length > 1" class="flex items-center gap-3">
-          <span class="text-grey-medium">{{ t('designers.work') }}</span>
+          <span class="text-ink-muted">{{ t('designers.work') }}</span>
           <select v-model="work" class="field-input w-auto max-w-[16rem] py-1.5 text-sm">
             <option :value="null">{{ t('designers.allWorks') }}</option>
             <option v-for="project in workOptions" :key="project.id" :value="project.slug">{{ project.title }}</option>
@@ -133,7 +133,7 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
     </div>
 
     <ErrorState v-if="failed && !images.length" @retry="load(1)" />
-    <p v-else-if="!loading && !images.length" class="text-grey-medium">{{ t('designers.galleryEmpty') }}</p>
+    <p v-else-if="!loading && !images.length" class="text-ink-muted">{{ t('designers.galleryEmpty') }}</p>
 
     <ul v-else class="justified">
       <li v-for="(image, position) in images" :key="`${image.work.id}-${image.id}`" class="justified-item" :style="{ '--ratio': ratioOf(image) }">
@@ -150,14 +150,14 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
             class="size-full [&_img]:duration-1000 [&_img]:group-hover:scale-[1.03]"
           />
           <span
-            class="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pt-8 pb-2.5 text-left text-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            class="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 to-transparent px-3 pt-8 pb-2.5 text-left text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
             {{ image.work.title }}<template v-if="image.work.year"><span class="text-grey-light">, {{ image.work.year }}</span></template>
           </span>
         </button>
       </li>
       <template v-if="loading">
-        <li v-for="index in 6" :key="`placeholder-${index}`" class="justified-item animate-pulse bg-white/5" :style="{ '--ratio': index % 2 ? 1.5 : 0.8 }" aria-hidden="true" />
+        <li v-for="index in 6" :key="`placeholder-${index}`" class="justified-item animate-pulse bg-ink/5" :style="{ '--ratio': index % 2 ? 1.5 : 0.8 }" aria-hidden="true" />
       </template>
     </ul>
 
@@ -173,7 +173,7 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
           <p v-if="captionOf(current)" class="w-full max-w-3xl">{{ captionOf(current) }}</p>
           <p>
             {{ current.work.title }}<template v-if="current.work.year"> — {{ current.work.year }}</template>
-            <span class="ml-3 text-grey-medium">{{ t(`nav.${current.work.discipline}`) }}, {{ current.work.category.name }}</span>
+            <span class="ml-3 text-ink-muted">{{ t(`nav.${current.work.discipline}`) }}, {{ current.work.category.name }}</span>
           </p>
           <RouterLink :to="{ name: 'project', params: { locale, slug: current.work.slug } }" class="link-underline">
             {{ t('designers.viewWork') }} <span aria-hidden="true">→</span>

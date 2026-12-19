@@ -85,12 +85,12 @@ useHead({
   <div v-else class="pb-24 md:pb-32">
     <PageHeader :eyebrow="t('folio.chapter', { number: chapterNumber(discipline) })" :title="title" />
 
-    <div v-if="categories.length" class="sticky top-bar z-20 border-b border-grey-dark bg-black px-page">
+    <div v-if="categories.length" class="sticky top-bar z-20 border-b border-line bg-ground px-page">
       <nav :aria-label="title" class="no-scrollbar -mb-px flex min-w-0 gap-6 overflow-x-auto text-sm">
         <RouterLink
           :to="{ name: 'works', params: { locale, discipline } }"
           class="shrink-0 border-b py-4 transition-colors"
-          :class="categorySlug === null ? 'border-white text-white' : 'border-transparent text-grey-medium hover:text-white'"
+          :class="categorySlug === null ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink'"
           :aria-current="categorySlug === null ? 'page' : undefined"
         >
           {{ t('common.all') }}
@@ -100,7 +100,7 @@ useHead({
           :key="item.id"
           :to="{ name: 'works', params: { locale, discipline, category: item.slug } }"
           class="shrink-0 border-b py-4 transition-colors"
-          :class="item.slug === categorySlug ? 'border-white text-white' : 'border-transparent text-grey-medium hover:text-white'"
+          :class="item.slug === categorySlug ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink'"
         >
           {{ item.name }}
         </RouterLink>
@@ -109,7 +109,7 @@ useHead({
 
     <div class="flex flex-col gap-8 px-page pt-6 md:gap-10 md:pt-8">
       <div class="flex items-center justify-between gap-unit">
-        <p class="text-sm text-grey-medium" aria-live="polite">
+        <p class="text-sm text-ink-muted" aria-live="polite">
           {{ category ? `${category.name} — ` : '' }}{{ loading && !total ? '' : t('common.works', total) }}
         </p>
         <ViewToggle v-model="viewMode" />
@@ -119,7 +119,7 @@ useHead({
       <template v-else>
         <WorkIndex v-if="viewMode === 'index'" :projects="projects" :loading="loading" :placeholders="projects.length ? 3 : 8" />
         <ProjectGrid v-else :projects="projects" :loading="loading" :placeholders="projects.length ? 4 : 8" />
-        <p v-if="!loading && projects.length === 0" class="text-grey-medium">{{ t('works.empty') }}</p>
+        <p v-if="!loading && projects.length === 0" class="text-ink-muted">{{ t('works.empty') }}</p>
         <div v-if="page < lastPage" class="flex">
           <button type="button" class="btn-outline" :disabled="loading" @click="load(page + 1)">
             {{ loading ? t('common.loading') : t('common.loadMore') }}

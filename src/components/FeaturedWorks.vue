@@ -29,8 +29,8 @@ withDefaults(
       :sizes="position === 0 ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 50vw'"
     />
     <template v-if="loading && !projects.length">
-      <div class="col-span-2 aspect-[8/5] animate-pulse bg-white/5" aria-hidden="true" />
-      <div v-for="index in 2" :key="index" class="aspect-card animate-pulse bg-white/5" aria-hidden="true" />
+      <div class="col-span-2 aspect-[8/5] animate-pulse bg-ink/5" aria-hidden="true" />
+      <div v-for="index in 2" :key="index" class="aspect-card animate-pulse bg-ink/5" aria-hidden="true" />
     </template>
   </div>
 </template>

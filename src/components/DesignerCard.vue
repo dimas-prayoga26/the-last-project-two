@@ -25,13 +25,13 @@ const { t, locale } = useI18n()
         :sizes="sizes"
         class="aspect-card [&_img]:duration-1000 [&_img]:group-hover:scale-[1.03] [&_img]:group-hover:opacity-80"
       />
-      <div class="flex items-baseline justify-between gap-3 border-b border-grey-dark py-3">
+      <div class="flex items-baseline justify-between gap-3 border-b border-line py-3">
         <h3 class="min-w-0 text-base leading-snug md:text-lg">{{ designer.name }}</h3>
-        <span v-if="designer.projects_count !== undefined" class="shrink-0 text-xs text-grey-medium tabular-nums">
+        <span v-if="designer.projects_count !== undefined" class="shrink-0 text-xs text-ink-muted tabular-nums">
           {{ t('common.works', designer.projects_count) }}
         </span>
       </div>
-      <p v-if="designer.title" class="pt-2 text-sm text-grey-medium">{{ designer.title }}</p>
+      <p v-if="designer.title" class="pt-2 text-sm text-ink-muted">{{ designer.title }}</p>
     </RouterLink>
   </article>
 </template>

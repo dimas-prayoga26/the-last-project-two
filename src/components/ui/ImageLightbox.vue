@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-label="title"
         tabindex="-1"
-        class="fixed inset-0 z-[60] flex flex-col bg-black text-white outline-none"
+        class="fixed inset-0 z-[60] flex flex-col bg-ground text-ink outline-none"
       >
         <div class="flex items-center justify-between gap-unit px-unit py-4 text-small">
           <p aria-live="polite">{{ t('a11y.imageCount', { current: index + 1, total: count }) }}</p>

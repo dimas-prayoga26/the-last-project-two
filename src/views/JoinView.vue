@@ -97,11 +97,11 @@ useHead({
       <section class="col-span-12 flex flex-col gap-6 lg:col-span-4">
         <SectionHeading :title="t('join.howTitle')" />
         <ol class="flex flex-col">
-          <li v-for="(step, position) in STEPS" :key="step" class="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-unit border-b border-grey-dark py-5">
-            <span class="text-h2 font-light text-grey-medium tabular-nums">{{ String(position + 1).padStart(2, '0') }}</span>
+          <li v-for="(step, position) in STEPS" :key="step" class="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-unit border-b border-line py-5">
+            <span class="text-h2 font-light text-ink-muted tabular-nums">{{ String(position + 1).padStart(2, '0') }}</span>
             <div class="flex flex-col gap-2">
               <h3 class="text-h2">{{ t(`join.steps.${step}`) }}</h3>
-              <p class="text-grey-medium">{{ t(`join.steps.${step}Text`) }}</p>
+              <p class="text-ink-muted">{{ t(`join.steps.${step}Text`) }}</p>
             </div>
           </li>
         </ol>
@@ -128,12 +128,12 @@ useHead({
                   :aria-invalid="fieldErrors.discipline ? 'true' : undefined"
                   :aria-describedby="describedBy('discipline')"
                   class="field-input"
-                  :class="{ 'text-grey-medium': form.discipline === '' }"
+                  :class="{ 'text-ink-muted': form.discipline === '' }"
                 >
                   <option value="" disabled>{{ t('join.form.choose') }}</option>
                   <option v-for="discipline in DISCIPLINES" :key="discipline" :value="discipline">{{ t(`nav.${discipline}`) }}</option>
                 </select>
-                <p v-if="fieldErrors.discipline" id="join-discipline-error" class="text-sm text-grey-light">{{ t('join.errors.discipline') }}</p>
+                <p v-if="fieldErrors.discipline" id="join-discipline-error" class="text-sm text-ink-soft">{{ t('join.errors.discipline') }}</p>
               </div>
               <div class="flex flex-col gap-1" :class="{ 'sm:col-span-2': field.name === 'portfolio_url' }">
                 <label :for="`join-${field.name}`" class="field-label">{{ t(`join.form.${field.label}`) }}</label>
@@ -148,8 +148,8 @@ useHead({
                   :aria-describedby="describedBy(field.name, field.hint)"
                   class="field-input"
                 />
-                <p v-if="field.hint" :id="`join-${field.name}-hint`" class="text-sm text-grey-medium">{{ t(`join.form.${field.hint}`) }}</p>
-                <p v-if="fieldErrors[field.name]" :id="`join-${field.name}-error`" class="text-sm text-grey-light">{{ t(`join.errors.${field.name}`) }}</p>
+                <p v-if="field.hint" :id="`join-${field.name}-hint`" class="text-sm text-ink-muted">{{ t(`join.form.${field.hint}`) }}</p>
+                <p v-if="fieldErrors[field.name]" :id="`join-${field.name}-error`" class="text-sm text-ink-soft">{{ t(`join.errors.${field.name}`) }}</p>
               </div>
             </template>
           </div>
@@ -166,8 +166,8 @@ useHead({
               :aria-describedby="describedBy('message', 'messageHint')"
               class="field-input resize-y"
             />
-            <p id="join-message-hint" class="text-sm text-grey-medium">{{ t('join.form.messageHint') }}</p>
-            <p v-if="fieldErrors.message" id="join-message-error" class="text-sm text-grey-light">{{ t('join.errors.message') }}</p>
+            <p id="join-message-hint" class="text-sm text-ink-muted">{{ t('join.form.messageHint') }}</p>
+            <p v-if="fieldErrors.message" id="join-message-error" class="text-sm text-ink-soft">{{ t('join.errors.message') }}</p>
           </div>
 
           <!-- Honeypot: hidden from people, filled in by bots. -->

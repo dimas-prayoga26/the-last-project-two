@@ -87,21 +87,21 @@ useHead({
       <section class="col-span-12 flex flex-col gap-6 lg:col-span-5">
         <SectionHeading :title="t('contact.details')" />
         <dl class="flex flex-col">
-          <div v-if="contact?.email" class="border-b border-grey-dark py-4">
+          <div v-if="contact?.email" class="border-b border-line py-4">
             <dt class="label">{{ t('contact.email') }}</dt>
             <dd class="mt-1 text-h2 break-all"><a :href="`mailto:${contact.email}`" class="link-underline">{{ contact.email }}</a></dd>
           </div>
-          <div v-if="contact?.phone" class="border-b border-grey-dark py-4">
+          <div v-if="contact?.phone" class="border-b border-line py-4">
             <dt class="label">{{ t('contact.phone') }}</dt>
             <dd class="mt-1 text-h2"><a :href="`tel:${contact.phone.replace(/\s+/g, '')}`" class="link-underline">{{ contact.phone }}</a></dd>
           </div>
-          <div v-if="whatsappUrl" class="border-b border-grey-dark py-4">
+          <div v-if="whatsappUrl" class="border-b border-line py-4">
             <dt class="label">{{ t('contact.whatsapp') }}</dt>
             <dd class="mt-1 text-h2">
               <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="link-underline">{{ contact?.whatsapp }}</a>
             </dd>
           </div>
-          <div v-if="contact?.address" class="border-b border-grey-dark py-4">
+          <div v-if="contact?.address" class="border-b border-line py-4">
             <dt class="label">{{ t('contact.address') }}</dt>
             <dd class="mt-1 text-h2 whitespace-pre-line">{{ contact.address }}</dd>
             <dd v-if="contact.map_url" class="mt-2">
@@ -110,7 +110,7 @@ useHead({
               </a>
             </dd>
           </div>
-          <div v-if="contact?.office_hours" class="border-b border-grey-dark py-4">
+          <div v-if="contact?.office_hours" class="border-b border-line py-4">
             <dt class="label">{{ t('contact.hours') }}</dt>
             <dd class="mt-1 text-lg">{{ contact.office_hours }}</dd>
           </div>
@@ -140,7 +140,7 @@ useHead({
                 :aria-describedby="fieldErrors[field.name] ? `contact-${field.name}-error` : undefined"
                 class="field-input"
               />
-              <p v-if="fieldErrors[field.name]" :id="`contact-${field.name}-error`" class="text-sm text-grey-light">{{ t(`contact.errors.${field.name}`) }}</p>
+              <p v-if="fieldErrors[field.name]" :id="`contact-${field.name}-error`" class="text-sm text-ink-soft">{{ t(`contact.errors.${field.name}`) }}</p>
             </div>
           </div>
 
@@ -156,7 +156,7 @@ useHead({
               :aria-describedby="fieldErrors.message ? 'contact-message-error' : undefined"
               class="field-input resize-y"
             />
-            <p v-if="fieldErrors.message" id="contact-message-error" class="text-sm text-grey-light">{{ t('contact.errors.message') }}</p>
+            <p v-if="fieldErrors.message" id="contact-message-error" class="text-sm text-ink-soft">{{ t('contact.errors.message') }}</p>
           </div>
 
           <!-- Honeypot: hidden from people, filled in by bots. -->

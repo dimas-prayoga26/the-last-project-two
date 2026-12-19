@@ -60,7 +60,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative overflow-hidden bg-white/5">
+  <div class="relative overflow-hidden bg-ink/5">
     <picture v-if="src" class="contents">
       <source
         v-if="mobileVariant === 'portrait' && media?.card"
