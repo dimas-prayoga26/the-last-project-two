@@ -7,6 +7,7 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import ImageLightbox from '@/components/ui/ImageLightbox.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { apiGet } from '@/lib/api'
+import { captionOf } from '@/lib/media'
 import { ratioOf } from '@/lib/portfolio'
 import type { Designer, Discipline, GalleryImage, Paginated } from '@/types/api'
 
@@ -169,6 +170,7 @@ const current = computed(() => (lightboxIndex.value === null ? null : (images.va
     <ImageLightbox v-model="lightboxIndex" :images="images" :total="shownTotal" :title="designer.name" @more="showNextPage">
       <template #caption>
         <template v-if="current">
+          <p v-if="captionOf(current)" class="w-full max-w-3xl">{{ captionOf(current) }}</p>
           <p>
             {{ current.work.title }}<template v-if="current.work.year"> — {{ current.work.year }}</template>
             <span class="ml-3 text-grey-medium">{{ t(`nav.${current.work.discipline}`) }}, {{ current.work.category.name }}</span>

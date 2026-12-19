@@ -20,6 +20,11 @@ export function aspectRatioOf(media: Media, fallback = '4 / 3'): string {
   return media.width && media.height ? `${media.width} / ${media.height}` : fallback
 }
 
+/** The text under an image: its own description, or its alt text until one is written. */
+export function captionOf(media: Media | null | undefined): string | null {
+  return media?.description || media?.alt || null
+}
+
 function scaledWidth(media: Media, max: number): number {
   if (!media.width || !media.height) {
     return max

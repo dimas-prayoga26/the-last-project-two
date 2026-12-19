@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -10,10 +10,9 @@ import ErrorState from '@/components/ui/ErrorState.vue'
 import ImageLightbox from '@/components/ui/ImageLightbox.vue'
 import SectionHeading from '@/components/ui/SectionHeading.vue'
 import { useAsyncData } from '@/composables/useAsyncData'
-import { setProjectDiscipline } from '@/composables/useFolio'
 import { ApiError, apiGet } from '@/lib/api'
 import { paragraphs } from '@/lib/format'
-import { aspectRatioOf, orientationOf } from '@/lib/media'
+import { aspectRatioOf, captionOf, orientationOf } from '@/lib/media'
 import type { Media, ProjectResponse } from '@/types/api'
 import NotFoundView from '@/views/NotFoundView.vue'
 
@@ -26,9 +25,6 @@ const { data, error, loading, reload } = useAsyncData(() => apiGet<ProjectRespon
 const project = computed(() => data.value?.data ?? null)
 const notFound = computed(() => error.value instanceof ApiError && error.value.status === 404)
 const lightboxIndex = ref<number | null>(null)
-
-watch(project, (value) => setProjectDiscipline(value?.discipline ?? null), { immediate: true })
-onBeforeUnmount(() => setProjectDiscipline(null))
 
 /** Cover first, then the gallery: the order of the figures and the lightbox. */
 const allImages = computed<Media[]>(() => {
@@ -50,6 +46,8 @@ const figures = computed(() => {
     return { media, index: position + 1, side }
   })
 })
+
+const currentCaption = computed(() => captionOf(lightboxIndex.value === null ? null : allImages.value[lightboxIndex.value]))
 
 function figureNumber(index: number): string {
   return t('project.figure', { number: String(index + 1).padStart(2, '0') })
@@ -90,14 +88,14 @@ useHead({
   <NotFoundView v-if="notFound" />
   <ErrorState v-else-if="error" @retry="reload" />
 
-  <div v-else-if="loading && !project" class="flex flex-col gap-8 px-page pt-14 md:pt-24" aria-busy="true">
+  <div v-else-if="loading && !project" class="flex flex-col gap-6 px-page pt-6" aria-busy="true">
     <div class="h-4 w-48 animate-pulse bg-white/10" />
+    <div class="aspect-[16/9] max-h-[72svh] animate-pulse bg-white/5" />
     <div class="h-24 w-3/4 animate-pulse bg-white/10" />
-    <div class="aspect-[16/9] animate-pulse bg-white/5" />
   </div>
 
   <article v-else-if="project" class="pb-24 md:pb-32">
-    <header class="flex flex-col gap-8 px-page pt-14 pb-10 md:gap-12 md:pt-24 md:pb-14">
+    <header class="px-page pt-6 pb-6">
       <nav :aria-label="t('works.eyebrow')" class="label flex flex-wrap gap-x-2">
         <RouterLink :to="{ name: 'works', params: { locale, discipline: project.discipline } }" class="link-underline">
           {{ t(`nav.${project.discipline}`) }}
@@ -108,8 +106,6 @@ useHead({
         </RouterLink>
         <template v-if="project.year"><span aria-hidden="true">/</span>{{ project.year }}</template>
       </nav>
-      <h1 class="text-[clamp(2.5rem,11vw,3.5rem)] leading-none font-normal text-balance break-words hyphens-auto md:text-display">{{ project.title }}</h1>
-      <p v-if="project.summary" class="max-w-4xl text-lead text-grey-medium">{{ project.summary }}</p>
     </header>
 
     <figure v-if="project.cover" class="flex flex-col gap-3 px-page">
@@ -118,20 +114,26 @@ useHead({
           :media="project.cover"
           :alt="project.title"
           eager
-          sizes="(min-width: 1024px) 80vw, 100vw"
-          class="max-h-[calc(100svh-2*var(--tlp-unit))] w-full"
+          sizes="(min-width: 1024px) 92vw, 100vw"
+          class="max-h-[72svh] w-full"
           :style="{ aspectRatio: aspectRatioOf(project.cover, '16 / 9') }"
         />
       </button>
       <figcaption class="flex gap-3 text-sm text-grey-medium">
-        <span>{{ figureNumber(0) }}</span><span class="text-grey-light">{{ project.title }}<template v-if="project.location">, {{ project.location }}</template></span>
+        <span class="shrink-0">{{ figureNumber(0) }}</span><span class="max-w-3xl text-grey-light">{{ captionOf(project.cover) ?? [project.title, project.location].filter(Boolean).join(', ') }}</span>
       </figcaption>
     </figure>
+
+    <!-- The title sits below the cover image. -->
+    <div class="flex flex-col gap-8 px-page pt-12 md:gap-10 md:pt-16">
+      <h1 class="text-[clamp(2.5rem,11vw,3.5rem)] leading-none font-normal text-balance break-words hyphens-auto md:text-display">{{ project.title }}</h1>
+      <p v-if="project.summary" class="max-w-4xl text-lead text-grey-medium">{{ project.summary }}</p>
+    </div>
 
     <!-- Facts and text -->
     <section class="grid grid-cols-12 gap-x-unit gap-y-12 px-page pt-16 md:pt-24">
       <dl class="col-span-12 flex flex-col md:col-span-4 xl:col-span-3">
-        <div class="border-t border-grey-dark py-3">
+        <div v-if="project.designers.length" class="border-t border-grey-dark py-3">
           <dt class="label">{{ t('project.designers') }}</dt>
           <dd v-for="designer in project.designers" :key="designer.id" class="mt-1">
             <RouterLink :to="{ name: 'designer', params: { locale, slug: designer.slug } }" class="link-underline">{{ designer.name }}</RouterLink>
@@ -161,11 +163,13 @@ useHead({
           <AppImage
             :media="figure.media"
             :alt="project.title"
-            :sizes="figure.side === 'full' ? '(min-width: 1024px) 80vw, 100vw' : '(min-width: 768px) 40vw, 100vw'"
+            :sizes="figure.side === 'full' ? '(min-width: 1024px) 92vw, 100vw' : '(min-width: 768px) 46vw, 100vw'"
             :style="{ aspectRatio: aspectRatioOf(figure.media) }"
           />
         </button>
-        <figcaption class="text-sm text-grey-medium">{{ figureNumber(figure.index) }}</figcaption>
+        <figcaption class="flex gap-3 text-sm text-grey-medium">
+          <span class="shrink-0">{{ figureNumber(figure.index) }}</span><span v-if="captionOf(figure.media)" class="max-w-3xl text-grey-light">{{ captionOf(figure.media) }}</span>
+        </figcaption>
       </figure>
     </section>
 
@@ -195,6 +199,10 @@ useHead({
       <WorkIndex :projects="data.related" :show-header="false" />
     </section>
 
-    <ImageLightbox v-model="lightboxIndex" :images="allImages" :title="project.title" />
+    <ImageLightbox v-model="lightboxIndex" :images="allImages" :title="project.title">
+      <template #caption>
+        <p v-if="currentCaption" class="max-w-3xl">{{ currentCaption }}</p>
+      </template>
+    </ImageLightbox>
   </article>
 </template>

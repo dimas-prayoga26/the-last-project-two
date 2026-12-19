@@ -48,16 +48,15 @@ useHead({ title: '' })
 <template>
   <div>
     <!-- Cover -->
-    <section class="flex flex-col gap-12 px-page pt-10 pb-12 md:gap-20 md:pt-unit md:pb-16">
+    <section class="flex flex-col gap-8 px-page pt-6 pb-12 md:gap-12 md:pb-16">
       <div class="flex items-baseline justify-between gap-unit text-sm font-light text-grey-medium">
         <p>{{ t('folio.chapter', { number: chapterNumber(null) }) }} — {{ t('nav.index') }}</p>
         <p class="hidden sm:block">{{ t('home.disciplines') }}</p>
       </div>
 
-      <p class="max-w-[22ch] text-[clamp(1.75rem,6vw,3rem)] leading-[1.15] md:mt-10">
-        <span class="font-bold">{{ t('home.leadIn') }}</span>
-        {{ ' ' }}<span class="text-grey-medium">{{ site.studio?.about.heading ?? t('meta.description') }}</span>
-      </p>
+      <!-- The featured works open the page; the title sits below them. -->
+      <FeaturedFigure v-if="featured.data.value?.data.length" :projects="featured.data.value.data" />
+      <div v-else-if="featured.loading.value" class="aspect-[4/5] animate-pulse bg-white/5 sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[68svh]" />
 
       <div>
         <h1 v-fit-text class="w-max leading-[0.9] font-normal whitespace-nowrap">
@@ -66,8 +65,10 @@ useHead({ title: '' })
         </h1>
       </div>
 
-      <FeaturedFigure v-if="featured.data.value?.data.length" :projects="featured.data.value.data" />
-      <div v-else-if="featured.loading.value" class="aspect-[4/5] animate-pulse bg-white/5 sm:aspect-[16/10] lg:aspect-[16/9]" />
+      <p class="max-w-[34ch] text-[clamp(1.75rem,6vw,3rem)] leading-[1.15]">
+        <span class="font-bold">{{ t('home.leadIn') }}</span>
+        {{ ' ' }}<span class="text-grey-medium">{{ site.studio?.about.heading ?? t('meta.description') }}</span>
+      </p>
     </section>
 
     <!-- Chapters 01–03 -->

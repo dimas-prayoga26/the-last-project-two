@@ -15,8 +15,6 @@ export default {
     close: 'Tutup',
     imageCount: 'Gambar {current} dari {total}',
     openImage: 'Buka gambar {number}',
-    pauseSlideshow: 'Jeda slideshow',
-    playSlideshow: 'Putar slideshow',
     home: 'The Latest Project, beranda',
     showCategories: 'Tampilkan kategori {name}',
     viewMode: 'Tampilkan sebagai',
@@ -94,7 +92,7 @@ export default {
     grid: 'Grid',
   },
   project: {
-    designers: 'Desainer',
+    designers: 'Artist',
     location: 'Lokasi',
     year: 'Tahun',
     category: 'Kategori',

@@ -14,14 +14,10 @@
 
   --font-sans: 'Creato Display', 'Creato Display Fallback', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-  /* Side margin of the main panel, close to the deck's 25 px unit on wide screens. */
-  --spacing-page: clamp(16px, 2.6vw, 50px);
-  /* The deck's 300 px side column (PDF layout), never narrower than the menu needs. */
-  --spacing-sidebar: max(240px, 15.625vw);
-  /* Height of the slim top bar below lg. */
+  /* Side margin of the page content. */
+  --spacing-page: clamp(16px, 4vw, 72px);
+  /* Height of the top bar once the page is scrolled; sticky bars sit right below it. */
   --spacing-bar: 3.5rem;
-  /* Rail on the right edge holding the running logomark and folio (lg and up). */
-  --spacing-rail: 2.5rem;
 }
 
 /* Fluid type scale, grid unit and card ratio from brand-tokens.v2.css. */
@@ -100,6 +96,32 @@
 
   .btn-outline {
     @apply inline-flex items-center justify-center gap-3 border border-grey-medium px-6 py-3 text-base text-white transition-colors hover:border-white hover:bg-white hover:text-black;
+  }
+
+  /* Category links in the full-screen menu. */
+  .chip {
+    @apply inline-flex h-10 items-center gap-2 border border-grey-dark px-4 text-sm whitespace-nowrap transition-colors hover:border-white;
+  }
+
+  .chip[aria-current='page'] {
+    @apply border-white bg-white text-black;
+  }
+
+  .icon-button {
+    @apply inline-flex size-11 items-center justify-center border border-grey-medium text-lg transition-colors hover:border-white hover:bg-white hover:text-black;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Brand polygon as an image mask (see lib/shapes.ts). */
+  .shape {
+    clip-path: var(--shape-clip);
   }
 
   /* Route changes fade the page. */

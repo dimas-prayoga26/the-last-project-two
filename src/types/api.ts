@@ -25,6 +25,8 @@ export interface Media {
   width: number | null
   height: number | null
   alt: string | null
+  /** What the image shows, written per image in the admin panel. */
+  description?: string | null
 }
 
 export interface SocialLink {

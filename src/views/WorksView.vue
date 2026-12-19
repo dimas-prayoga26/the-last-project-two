@@ -85,7 +85,7 @@ useHead({
   <div v-else class="pb-24 md:pb-32">
     <PageHeader :eyebrow="t('folio.chapter', { number: chapterNumber(discipline) })" :title="title" />
 
-    <div v-if="categories.length" class="sticky top-bar z-20 border-b border-grey-dark bg-black px-page lg:top-0">
+    <div v-if="categories.length" class="sticky top-bar z-20 border-b border-grey-dark bg-black px-page">
       <nav :aria-label="title" class="no-scrollbar -mb-px flex min-w-0 gap-6 overflow-x-auto text-sm">
         <RouterLink
           :to="{ name: 'works', params: { locale, discipline } }"

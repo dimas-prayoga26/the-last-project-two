@@ -11,7 +11,8 @@ const INTERVAL_MS = 6000
 
 const { t, locale } = useI18n()
 const active = ref(0)
-const playing = ref(true)
+let autoplay = true
+let held = false
 let timer: number | undefined
 
 const current = computed(() => props.projects[active.value] ?? null)
@@ -24,19 +25,24 @@ function show(index: number): void {
 function restart(): void {
   window.clearTimeout(timer)
 
-  if (playing.value && props.projects.length > 1) {
+  if (autoplay && !held && props.projects.length > 1) {
     timer = window.setTimeout(() => show(active.value + 1), INTERVAL_MS)
   }
 }
 
-watch(playing, restart)
+/** Holds the slideshow while the visitor points at it or tabs through it. */
+function hold(value: boolean): void {
+  held = value
+  restart()
+}
+
 watch(
   () => props.projects,
   () => show(0),
 )
 
 onMounted(() => {
-  playing.value = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   restart()
 })
 
@@ -45,8 +51,17 @@ onBeforeUnmount(() => window.clearTimeout(timer))
 
 <template>
   <!-- Featured works as a numbered plate that crossfades, captioned like a figure in the deck. -->
-  <figure v-if="current" aria-roledescription="carousel" :aria-label="t('home.featured')" class="flex flex-col gap-4">
-    <div class="relative aspect-[4/5] overflow-hidden bg-white/5 sm:aspect-[16/10] lg:aspect-[16/9]">
+  <figure
+    v-if="current"
+    aria-roledescription="carousel"
+    :aria-label="t('home.featured')"
+    class="flex flex-col gap-4"
+    @mouseenter="hold(true)"
+    @mouseleave="hold(false)"
+    @focusin="hold(true)"
+    @focusout="hold(false)"
+  >
+    <div class="relative aspect-[4/5] overflow-hidden bg-white/5 sm:aspect-[16/10] lg:aspect-[16/9] lg:max-h-[68svh]">
       <TransitionGroup
         enter-active-class="transition-opacity duration-1000 ease-out"
         leave-active-class="transition-opacity duration-1000 ease-out"
@@ -60,7 +75,7 @@ onBeforeUnmount(() => window.clearTimeout(timer))
           tabindex="-1"
           aria-hidden="true"
         >
-          <AppImage :media="current.cover" :alt="current.title" mobile-variant="portrait" eager sizes="(min-width: 1024px) 80vw, 100vw" class="size-full" />
+          <AppImage :media="current.cover" :alt="current.title" mobile-variant="portrait" eager sizes="(min-width: 1024px) 92vw, 100vw" class="size-full" />
         </RouterLink>
       </TransitionGroup>
     </div>
@@ -84,14 +99,6 @@ onBeforeUnmount(() => window.clearTimeout(timer))
           {{ String(active + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
         </p>
         <button type="button" class="link-underline" :aria-label="t('a11y.previous')" @click="show(active - 1)">←</button>
-        <button
-          type="button"
-          class="link-underline text-xs"
-          :aria-label="playing ? t('a11y.pauseSlideshow') : t('a11y.playSlideshow')"
-          @click="playing = !playing"
-        >
-          {{ playing ? '❙❙' : '▶' }}
-        </button>
         <button type="button" class="link-underline" :aria-label="t('a11y.next')" @click="show(active + 1)">→</button>
       </div>
     </figcaption>

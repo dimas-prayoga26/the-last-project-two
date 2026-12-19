@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { buildGalleryRows, srcsetOf } from '@/lib/media'
+import { buildGalleryRows, captionOf, srcsetOf } from '@/lib/media'
 import type { Media } from '@/types/api'
 
 function image(id: number, width: number, height: number): Media {
@@ -37,6 +37,16 @@ describe('buildGalleryRows', () => {
     const rows = buildGalleryRows([image(1, 1600, 900)], 1)
 
     expect(rows[0]?.items[0]?.index).toBe(1)
+  })
+})
+
+describe('captionOf', () => {
+  it('prefers the description and falls back to the alt text', () => {
+    const media = { ...image(1, 1600, 900), alt: 'Rumah Teduh, overview' }
+
+    expect(captionOf({ ...media, description: 'Deep eaves shade the terrace.' })).toBe('Deep eaves shade the terrace.')
+    expect(captionOf({ ...media, description: null })).toBe('Rumah Teduh, overview')
+    expect(captionOf(image(2, 800, 1000))).toBeNull()
   })
 })
 

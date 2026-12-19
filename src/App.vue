@@ -5,8 +5,6 @@ import { useI18n } from 'vue-i18n'
 
 import AppFooter from '@/components/layout/AppFooter.vue'
 import AppHeader from '@/components/layout/AppHeader.vue'
-import AppSidebar from '@/components/layout/AppSidebar.vue'
-import RunningFolio from '@/components/layout/RunningFolio.vue'
 import { initSmoothScroll } from '@/composables/useSmoothScroll'
 import { isLocale } from '@/i18n'
 import { useSiteStore } from '@/stores/site'
@@ -38,17 +36,13 @@ useHead({
   <a href="#content" class="sr-only z-[70] bg-white px-4 py-2 text-black focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
     {{ t('a11y.skipToContent') }}
   </a>
-  <AppSidebar />
   <AppHeader />
-  <RunningFolio />
-  <div class="pt-bar lg:pt-0 lg:pr-rail lg:pl-sidebar">
-    <main id="content" class="min-h-svh">
-      <RouterView v-slot="{ Component, route: viewRoute }">
-        <Transition name="page" mode="out-in">
-          <component :is="Component" :key="viewRoute.path" />
-        </Transition>
-      </RouterView>
-    </main>
-    <AppFooter />
-  </div>
+  <main id="content" class="min-h-svh pt-18">
+    <RouterView v-slot="{ Component, route: viewRoute }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" :key="viewRoute.path" />
+      </Transition>
+    </RouterView>
+  </main>
+  <AppFooter />
 </template>

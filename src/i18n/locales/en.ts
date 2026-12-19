@@ -13,8 +13,6 @@ export default {
     close: 'Close',
     imageCount: 'Image {current} of {total}',
     openImage: 'Open image {number}',
-    pauseSlideshow: 'Pause slideshow',
-    playSlideshow: 'Play slideshow',
     home: 'The Latest Project, home',
     showCategories: 'Show the {name} categories',
     viewMode: 'View as',
@@ -92,7 +90,7 @@ export default {
     grid: 'Grid',
   },
   project: {
-    designers: 'Designers',
+    designers: 'Artist',
     location: 'Location',
     year: 'Year',
     category: 'Category',

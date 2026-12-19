@@ -47,7 +47,7 @@ useHead({
     </section>
 
     <figure v-if="studio?.about.image" class="flex flex-col gap-3 px-page pt-16 md:pt-24">
-      <AppImage :media="studio.about.image" alt="The Latest Project" eager sizes="(min-width: 1024px) 80vw, 100vw" class="aspect-[4/5] sm:aspect-[16/9]" />
+      <AppImage :media="studio.about.image" alt="The Latest Project" eager sizes="(min-width: 1024px) 92vw, 100vw" class="aspect-[4/5] sm:aspect-[16/9]" />
       <figcaption class="text-sm text-grey-medium">{{ t('home.figure', { number: '01' }) }} — The Latest Project</figcaption>
     </figure>
 

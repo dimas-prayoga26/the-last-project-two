@@ -12,7 +12,16 @@ export function initSmoothScroll(): void {
     return
   }
 
-  lenis = new Lenis({ autoRaf: true, lerp: 0.1 })
+  lenis = new Lenis({ autoRaf: true, lerp: 0.075, anchors: true, stopInertiaOnNavigate: true })
+}
+
+/** Glides back to the top; jumps there when smooth scrolling is off. */
+export function scrollToTop(): void {
+  if (lenis) {
+    lenis.scrollTo(0, { duration: 1.6, easing: (progress) => 1 - Math.pow(1 - progress, 4) })
+  } else {
+    window.scrollTo({ top: 0 })
+  }
 }
 
 /**
